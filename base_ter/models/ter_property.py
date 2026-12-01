@@ -5,6 +5,7 @@
 import base64
 import logging
 
+import psycopg2
 from odoo import api, exceptions, fields, models
 
 _logger = logging.getLogger(__name__)
@@ -466,52 +467,21 @@ class TerProperty(models.Model):
         message = self.env._("ter_gis_property layer recreated.")
         module = model = method = ""
         try:
-            self.env.cr.execute("DROP TABLE IF EXISTS ter_gis_property")
-            self.env.cr.execute(
-                """
-                CREATE TABLE ter_gis_property AS
-                SELECT ROW_NUMBER() OVER (ORDER BY terpro.name) AS gid,
-                       terpro.name,
-                       ST_Multi(
-                               ST_Union(
-                                       ST_Transform(
-                                           tergispar.geom::geometry, %s
-                                       )
-                               )
-                       ) ::geometry(MultiPolygon,%s) AS geom
-                FROM ter_gis_parcel tergispar
-                    INNER JOIN ter_parcel terpar
-                        ON tergispar.name = terpar.name
-                    INNER JOIN ter_property terpro
-                        ON terpro.id = terpar.property_id
-                WHERE terpar.active = TRUE
-                GROUP BY terpro.name
-                """,
-                (epsg, epsg),
-            )
-            self.env.cr.execute("ALTER TABLE ter_gis_property ADD PRIMARY KEY (gid)")
-            self.env.cr.execute(
-                "ALTER TABLE ter_gis_property ALTER COLUMN name SET NOT NULL"
-            )
-            self.env.cr.execute(
-                "ALTER TABLE ter_gis_property "
-                "ADD CONSTRAINT ter_gis_property_name_key UNIQUE(name)"
-            )
-            self.env.cr.execute(
-                "ALTER TABLE ter_gis_property "
-                "ADD CONSTRAINT ter_gis_property_name_check "
-                "CHECK (name <> '')"
-            )
-            self.env.cr.execute(
-                "CREATE INDEX IF NOT EXISTS ter_gis_property_idx "
-                "ON public.ter_gis_property USING gist (geom)"
-            )
-        except RuntimeError as err:
+            with self.env.cr.savepoint():
+                self._rebuild_properties_layer(epsg)
+        except psycopg2.Error as err:
             message_type = "ERROR"
             message = str(err)
             module = "base_ter"
             model = "ter.property"
             method = "action_refresh_properties_layer"
+        else:
+            # mapped_to_polygon is stored and only depends on "name", so it
+            # is not recomputed when the GIS layer is rebuilt.
+            properties = self.with_context(active_test=False).search([], limit=None)
+            properties._invalidate_gis_geometry_fields()  # pylint: disable=protected-access
+            properties._refresh_gis_mapped_field()  # pylint: disable=protected-access
+            properties.flush_recordset([self._gis_mapped_field])
 
         self.env["common.log"].register_in_log(
             message,
@@ -524,6 +494,62 @@ class TerProperty(models.Model):
         if from_backend:
             return {"type": "ir.actions.client", "tag": "reload"}
         return None
+
+    @api.model
+    def _rebuild_properties_layer(self, epsg):
+        """Recreate ter_gis_property as the union of the active parcels.
+
+        Parcel geometries are made valid before the union and only the
+        polygonal part of the result is kept, so a single invalid or
+        degenerate parcel cannot break the MultiPolygon cast.
+        """
+        self.env.cr.execute("DROP TABLE IF EXISTS ter_gis_property")
+        self.env.cr.execute(
+            """
+            CREATE TABLE ter_gis_property AS
+            SELECT ROW_NUMBER() OVER (ORDER BY terpro.name) AS gid,
+                   terpro.name,
+                   ST_Multi(
+                       ST_CollectionExtract(
+                           ST_MakeValid(
+                               ST_Union(
+                                   ST_MakeValid(
+                                       ST_Transform(
+                                           tergispar.geom::geometry, %s
+                                       )
+                                   )
+                               )
+                           ),
+                           3
+                       )
+                   )::geometry(MultiPolygon,%s) AS geom
+            FROM ter_gis_parcel tergispar
+                INNER JOIN ter_parcel terpar
+                    ON tergispar.name = terpar.name
+                INNER JOIN ter_property terpro
+                    ON terpro.id = terpar.property_id
+            WHERE terpar.active = TRUE
+            GROUP BY terpro.name
+            """,
+            (epsg, epsg),
+        )
+        self.env.cr.execute("ALTER TABLE ter_gis_property ADD PRIMARY KEY (gid)")
+        self.env.cr.execute(
+            "ALTER TABLE ter_gis_property ALTER COLUMN name SET NOT NULL"
+        )
+        self.env.cr.execute(
+            "ALTER TABLE ter_gis_property "
+            "ADD CONSTRAINT ter_gis_property_name_key UNIQUE(name)"
+        )
+        self.env.cr.execute(
+            "ALTER TABLE ter_gis_property "
+            "ADD CONSTRAINT ter_gis_property_name_check "
+            "CHECK (name <> '')"
+        )
+        self.env.cr.execute(
+            "CREATE INDEX IF NOT EXISTS ter_gis_property_idx "
+            "ON public.ter_gis_property USING gist (geom)"
+        )
 
     def delete_aerial_image(self):
         for record in self:
