@@ -52,12 +52,14 @@ def _geometry_type_exists_any_schema(env: api.Environment) -> bool:
 
 
 def _set_search_path(env: api.Environment) -> None:
-    env.cr.execute(
-        sql.SQL("ALTER DATABASE {} SET search_path = public, {}").format(
-            sql.Identifier(env.cr.dbname),
-            sql.Identifier(POSTGIS_SCHEMA),
+    env.cr.execute("SELECT current_schemas(false)")
+    if env.cr.fetchone()[0] != [GIS_SCHEMA, POSTGIS_SCHEMA]:
+        env.cr.execute(
+            sql.SQL("ALTER DATABASE {} SET search_path = public, {}").format(
+                sql.Identifier(env.cr.dbname),
+                sql.Identifier(POSTGIS_SCHEMA),
+            )
         )
-    )
     env.cr.execute(
         sql.SQL("SET search_path TO public, {}").format(sql.Identifier(POSTGIS_SCHEMA))
     )
@@ -82,6 +84,32 @@ def _grant_postgis_privileges(env: api.Environment) -> None:
 
 
 def _ensure_postgis(env: api.Environment) -> None:
+    env.cr.execute(
+        """
+        SELECT n.nspname, has_schema_privilege(current_user, n.oid, 'USAGE')
+        FROM pg_extension e
+        JOIN pg_namespace n ON n.oid = e.extnamespace
+        WHERE e.extname = %s
+        """,
+        (POSTGIS_EXT,),
+    )
+    existing = env.cr.fetchone()
+    if existing and existing[0] == POSTGIS_SCHEMA:
+        if not existing[1]:
+            raise ValidationError(
+                env._(
+                    "PostGIS is installed in the postgis schema, but the database "
+                    "user cannot access it. Ask a database administrator to grant "
+                    "USAGE on that schema."
+                )
+            )
+        _set_search_path(env)
+        if not _geometry_type_exists_any_schema(env):
+            raise ValidationError(
+                env._("PostGIS is installed, but the geometry type is unavailable.")
+            )
+        return
+
     try:
         env.cr.execute(
             sql.SQL("CREATE SCHEMA IF NOT EXISTS {}").format(

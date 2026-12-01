@@ -3,6 +3,7 @@
 # pylint: disable=import-self
 
 from . import (
+    test_hooks_postgis,
     test_ir_cron_extension,
     test_menus_and_actions,
     test_res_config_settings_geometry,
