@@ -1391,6 +1391,9 @@ class GeofoliaImportJob(models.Model):  # pylint: disable=R0904
         Locations are no longer created per parcel: the Field import only
         maintains the territorial use unit. Work orders use the company's
         single default Geofolia location instead.
+
+        The original Geofolia name is stored in ``geofolia_name`` and is kept
+        when a later import brings it empty.
         """
         ter_unit_obj = self.env["ter.use_unit"]
         vals = {
@@ -1403,6 +1406,8 @@ class GeofoliaImportJob(models.Model):  # pylint: disable=R0904
             "geofolia_sowing_date": line.sowing_date,
             "geofolia_harvest_date": line.harvest_date,
         }
+        if ctx.get("geofolia_name"):
+            vals["geofolia_name"] = ctx["geofolia_name"]
         mapping = self.env["geofolia.crop.mapping"]._resolve(line.crop_name)
         vals["geofolia_crop_mapping_id"] = mapping.id or False
         if mapping.state == "mapped" and (not unit or not unit.use_type_id):
@@ -1479,6 +1484,7 @@ class GeofoliaImportJob(models.Model):  # pylint: disable=R0904
             "loc_name": loc_name,
             "ext_id": ext_id,
             "geofolia_code": line.code or False,
+            "geofolia_name": (line.name or "").strip() or False,
             "geofolia_harvest_year": line.harvest_year or False,
             "geofolia_crop_name": line.crop_name or False,
             "geofolia_city": line.city or False,
