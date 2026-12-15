@@ -30,6 +30,7 @@ from . import (
     geofolia_import_line,
     geofolia_import_partner_line,
     geofolia_import_product_line,
+    geofolia_operation_exclusion,
     geofolia_rn_target_code,
     hr_employee,
     product_category,

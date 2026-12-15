@@ -38,6 +38,14 @@ class GeofoliaImportActivityLine(models.Model):
         ondelete="set null",
         help="With fieldservice_timesheet, employee times link to this order.",
     )
+    exclusion_rule_id = fields.Many2one(
+        comodel_name="geofolia.operation.exclusion",
+        ondelete="set null",
+        readonly=True,
+        index=True,
+        help="Rule that excluded this operation: no work order nor analytic "
+        "line is generated for it.",
+    )
 
     _sql_constraints = [
         (

@@ -1061,6 +1061,50 @@ class GeofoliaImportJob(models.Model):  # pylint: disable=R0904
 
         if emp_vals:
             emp_line_obj.create(emp_vals)
+        self._flag_excluded_activities()
+
+    def _flag_excluded_activities(self):
+        """Mark activities whose OperationName matches an exclusion rule.
+
+        Excluded activities (and their employee lines) are kept with their
+        JSON but set to ``no_action``, so no work order nor analytic line is
+        generated. Activities that already have a work order are left as they
+        are. If a rule no longer applies, the activity goes back to pending.
+        """
+        self.ensure_one()
+        rule_obj = self.env["geofolia.operation.exclusion"]
+        company = getattr(self, "company_id", None) or self.env.company
+        for activity in self.activity_line_ids.filtered(
+            lambda rec: not rec.fsm_order_id
+        ):
+            rule = rule_obj._find_rule(  # pylint: disable=protected-access
+                activity.operation_name, company
+            )
+            if rule:
+                message = self.env._(
+                    "Excluded by rule: %(rule)s", rule=rule.display_name
+                )
+                activity.write(
+                    {
+                        "exclusion_rule_id": rule.id,
+                        "sync_state": "no_action",
+                        "sync_message": message,
+                    }
+                )
+                activity.employee_line_ids.filtered(
+                    lambda rec: not rec.analytic_line_id
+                ).write({"sync_state": "no_action", "sync_message": message})
+            elif activity.exclusion_rule_id:
+                activity.write(
+                    {
+                        "exclusion_rule_id": False,
+                        "sync_state": "pending",
+                        "sync_message": False,
+                    }
+                )
+                activity.employee_line_ids.filtered(
+                    lambda rec: not rec.analytic_line_id
+                ).write({"sync_state": "pending", "sync_message": False})
 
     def _get_full_lines_by_block(self):
         self.ensure_one()
@@ -1556,6 +1600,7 @@ class GeofoliaImportJob(models.Model):  # pylint: disable=R0904
                 )
             return rs.filtered(lambda rec: rec.sync_state in ("pending", "error"))
 
+        self._flag_excluded_activities()
         for line in _todo(self.product_line_ids):
             self._apply_product_line(line)
         for line in _todo(self.partner_line_ids):
@@ -1582,7 +1627,7 @@ class GeofoliaImportJob(models.Model):  # pylint: disable=R0904
         self._recompute_activity_line_sync_state()
 
     def _apply_activity_order_line(self, activity):
-        if activity.status_code != "ZK2":
+        if activity.status_code != "ZK2" or activity.exclusion_rule_id:
             return
         try:
             with self.env.cr.savepoint():
@@ -1596,6 +1641,8 @@ class GeofoliaImportJob(models.Model):  # pylint: disable=R0904
     def _recompute_activity_line_sync_state(self):
         """Update activity line sync_state from its activity employee lines."""
         for activity in self.activity_line_ids:
+            if activity.exclusion_rule_id:
+                continue
             children = activity.employee_line_ids
             if activity.status_code == "ZK1":
                 activity.write({"sync_state": "no_action", "sync_message": False})
@@ -2866,6 +2913,8 @@ class GeofoliaImportJob(models.Model):  # pylint: disable=R0904
         self = self.with_context(geofolia_sync=True)
         analytic_obj = self.env["account.analytic.line"]
         has_fsm_order = "fsm_order_id" in analytic_obj._fields
+        if line.activity_line_id.exclusion_rule_id:
+            return
 
         try:
             with self.env.cr.savepoint():

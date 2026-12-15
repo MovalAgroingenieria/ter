@@ -20,3 +20,5 @@ access_geofolia_crop_mapping_read,geofolia.crop.mapping.read,model_geofolia_crop
 access_geofolia_crop_mapping_import,geofolia.crop.mapping.import,model_geofolia_crop_mapping,group_geofolia_import,1,1,1,1
 access_fsm_order_source_usage_read,fsm.order.source.usage.read,model_fsm_order_source_usage,base.group_user,1,0,0,0
 access_fsm_order_source_usage_import,fsm.order.source.usage.import,model_fsm_order_source_usage,group_geofolia_import,1,1,1,1
+access_geofolia_operation_exclusion_read,geofolia.operation.exclusion.read,model_geofolia_operation_exclusion,base.group_user,1,0,0,0
+access_geofolia_operation_exclusion_import,geofolia.operation.exclusion.import,model_geofolia_operation_exclusion,group_geofolia_import,1,1,1,1

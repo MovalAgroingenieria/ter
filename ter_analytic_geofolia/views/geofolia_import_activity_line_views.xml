@@ -8,8 +8,15 @@
                 <field name="operation_name"/>
                 <field name="external_id"/>
                 <field name="job_id"/>
+                <field name="exclusion_rule_id"/>
+                <filter name="excluded" string="Excluded"
+                        domain="[('exclusion_rule_id', '!=', False)]"/>
+                <filter name="not_excluded" string="Not Excluded"
+                        domain="[('exclusion_rule_id', '=', False)]"/>
                 <group expand="0" string="Group By">
                     <filter name="group_by_job" string="Job" context="{'group_by': 'job_id'}"/>
+                    <filter name="group_by_exclusion_rule" string="Exclusion Rule"
+                            context="{'group_by': 'exclusion_rule_id'}"/>
                 </group>
             </search>
         </field>
@@ -33,6 +40,7 @@
                 <field name="ending_date"/>
                 <field name="duration_minutes"/>
                 <field name="fsm_order_id" optional="show"/>
+                <field name="exclusion_rule_id" optional="show"/>
                 <field name="raw_json_text" optional="hide" string="JSON"/>
             </list>
         </field>
@@ -61,6 +69,7 @@
                             <field name="ending_date"/>
                             <field name="duration_minutes"/>
                             <field name="fsm_order_id" options="{'no_create': True}"/>
+                            <field name="exclusion_rule_id" invisible="not exclusion_rule_id"/>
                         </group>
                     </group>
                     <group string="JSON" colspan="2">

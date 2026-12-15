@@ -3,7 +3,7 @@
 
 {
     "name": "Territory Analytic - Geofolia Import",
-    "version": "18.0.1.9.0",
+    "version": "18.0.1.10.0",
     "category": "Territory Management",
     "summary": "Geofolia JSON import: FSM + Territory (1 location = 1 use unit)",
     "license": "AGPL-3",
@@ -53,6 +53,7 @@
         "views/ter_use_unit_views.xml",
         "views/timesheets_analysis_report_views.xml",
         "views/geofolia_rn_target_code_views.xml",
+        "views/geofolia_operation_exclusion_views.xml",
         "views/fsm_order_product_usage_views.xml",
         "views/fsm_order_equipment_usage_views.xml",
         "views/fsm_order_person_usage_views.xml",

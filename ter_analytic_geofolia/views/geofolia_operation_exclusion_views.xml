@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="geofolia_operation_exclusion_view_list" model="ir.ui.view">
+        <field name="name">geofolia.operation.exclusion.list</field>
+        <field name="model">geofolia.operation.exclusion</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="match_type"/>
+                <field name="note" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="geofolia_operation_exclusion_view_search" model="ir.ui.view">
+        <field name="name">geofolia.operation.exclusion.search</field>
+        <field name="model">geofolia.operation.exclusion</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_geofolia_operation_exclusion" model="ir.actions.act_window">
+        <field name="name">Excluded Operations</field>
+        <field name="res_model">geofolia.operation.exclusion</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add a rule to exclude Geofolia operations
+            </p>
+            <p>
+                Activities whose OperationName matches a rule are kept in the
+                import lines, but no work order nor analytic line is created.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_geofolia_operation_exclusion" name="Excluded Operations"
+              parent="menu_geofolia_import" action="action_geofolia_operation_exclusion"
+              groups="group_geofolia_import" sequence="35"/>
+
+</odoo>

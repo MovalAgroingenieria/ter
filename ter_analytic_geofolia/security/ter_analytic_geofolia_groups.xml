@@ -29,4 +29,9 @@
         <field name="model_id" ref="model_fsm_order_source_usage"/>
         <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
     </record>
+    <record id="geofolia_operation_exclusion_company_rule" model="ir.rule">
+        <field name="name">Geofolia operation exclusions by company</field>
+        <field name="model_id" ref="model_geofolia_operation_exclusion"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
 </odoo>
