@@ -589,8 +589,25 @@ class TerParcel(models.Model):
     def _onchange_partner_id(self):
         if not self.partner_id:
             return
+        # Lines have "active" related to parcel_id.active, which is False on a
+        # new parcel during onchange, so they would be hidden by active_test.
+        links = self.with_context(active_test=False).partnerlink_ids
 
-        if not self.partnerlink_ids or len(self.partnerlink_ids) == 1:
+        # The manager is already in the contact list (e.g. "Is manager" was
+        # checked on a line, which recomputes partner_id): never add a new
+        # line, just make sure that line is the only main one.
+        existing = links.filtered(lambda link: link.partner_id == self.partner_id)[:1]
+        if existing:
+            commands = [
+                (1, link.id, {"is_main": link == existing})
+                for link in links
+                if link.is_main != (link == existing)
+            ]
+            if commands:
+                self.partnerlink_ids = commands
+            return
+
+        if len(links) <= 1:
             profile_id, percentage = self._get_default_profile()
             self.partnerlink_ids = [
                 (5,),
@@ -604,7 +621,7 @@ class TerParcel(models.Model):
             ]
             return
 
-        main = self.partnerlink_ids.filtered("is_main")[:1]
+        main = links.filtered("is_main")[:1]
         if main:
             self.partnerlink_ids = [(1, main.id, {"partner_id": self.partner_id.id})]
 
