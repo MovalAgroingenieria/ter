@@ -10,6 +10,7 @@
                 <field name="farm_identification_code"/>
                 <field name="external_uuid"/>
                 <field name="job_id"/>
+                <field name="harvest_year"/>
                 <field name="sync_message"/>
                 <field name="review_message"/>
                 <separator/>
@@ -31,6 +32,8 @@
                 <group expand="0" string="Group By">
                     <filter name="group_by_job" string="Job"
                             context="{'group_by': 'job_id'}"/>
+                    <filter name="group_by_harvest_year"
+                            context="{'group_by': 'harvest_year'}"/>
                 </group>
             </search>
         </field>

@@ -49,6 +49,10 @@
                 <field name="geofolia_name" optional="show"/>
                 <field name="geofolia_external_id" string="Geofolia ID" optional="hide"/>
             </xpath>
+
+            <xpath expr="//field[@name='date_range_id']" position="after">
+                <field name="geofolia_harvest_year" optional="show" />
+            </xpath>
         </field>
     </record>
 
@@ -66,6 +70,15 @@
                     domain="[('geofolia_dates_adjusted', '=', True)]"/>
                 <filter name="filter_review_geofolia_crop" string="Crop Mapping Pending Review"
                     domain="[('geofolia_external_id', '!=', False), '|', ('geofolia_crop_mapping_id', '=', False), ('geofolia_crop_state', '=', 'review')]"/>
+            </xpath>
+
+            <xpath expr="//field[@name='date_range_id']" position="after">
+                <field name="geofolia_harvest_year" />
+            </xpath>
+
+            <xpath expr="//filter[@name='group_by_date_range']" position="after">
+                <filter name="group_by_harvest_year"
+                context="{'group_by': 'geofolia_harvest_year'}"/>
             </xpath>
         </field>
     </record>
