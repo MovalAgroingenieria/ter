@@ -41,6 +41,12 @@ class FsmOrderPersonUsage(models.Model):
         string="Geofolia Employee ID",
         index=True,
     )
+    date_start = fields.Datetime(
+        string="Actual Start",
+        related="fsm_order_id.date_start",
+        store=True,
+        index=True,
+    )
 
     @api.depends("name", "hours")
     def _compute_display_name(self):

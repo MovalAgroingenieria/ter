@@ -41,9 +41,7 @@
         <field name="arch" type="xml">
             <pivot string="Raw Materials">
                 <field name="product_id" type="row"/>
-                <field name="name" type="row"/>
-                <field name="uom_name" type="row"/>
-                <field name="fsm_order_id" type="col"/>
+                <field name="uom_name" type="col"/>
                 <field name="quantity" type="measure"/>
             </pivot>
         </field>
@@ -96,9 +94,7 @@
         <field name="arch" type="xml">
             <pivot string="Harvest">
                 <field name="product_id" type="row"/>
-                <field name="name" type="row"/>
-                <field name="uom_name" type="row"/>
-                <field name="fsm_order_id" type="col"/>
+                <field name="uom_name" type="col"/>
                 <field name="quantity" type="measure"/>
             </pivot>
         </field>
@@ -150,8 +146,6 @@
         <field name="arch" type="xml">
             <pivot string="Crop Units">
                 <field name="billing_partner_id" type="row"/>
-                <field name="use_unit_id" type="row"/>
-                <field name="fsm_order_id" type="col"/>
                 <field name="worked_surface" type="measure"/>
             </pivot>
         </field>
@@ -203,8 +197,6 @@
         <field name="arch" type="xml">
             <pivot string="Machinery">
                 <field name="equipment_id" type="row"/>
-                <field name="name" type="row"/>
-                <field name="fsm_order_id" type="col"/>
                 <field name="hours" type="measure"/>
             </pivot>
         </field>

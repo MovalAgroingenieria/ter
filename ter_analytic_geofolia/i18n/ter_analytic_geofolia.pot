@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-15 13:25+0000\n"
-"PO-Revision-Date: 2026-10-15 13:25+0000\n"
+"POT-Creation-Date: 2026-12-23 08:15+0000\n"
+"PO-Revision-Date: 2026-12-23 08:15+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -175,11 +175,23 @@ msgid "Act err"
 msgstr ""
 
 #. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__active
+msgid "Active"
+msgstr ""
+
+#. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_job__activity_line_ids
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_job_view_form
 msgid "Activities"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model_terms:ir.actions.act_window,help:ter_analytic_geofolia.action_geofolia_operation_exclusion
+msgid ""
+"Activities whose OperationName matches a rule are kept in the\n"
+"                import lines, but no work order nor analytic line is created."
 msgstr ""
 
 #. module: ter_analytic_geofolia
@@ -230,6 +242,16 @@ msgstr ""
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Activity has no date."
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_person_usage__date_start
+msgid "Actual Start"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model_terms:ir.actions.act_window,help:ter_analytic_geofolia.action_geofolia_operation_exclusion
+msgid "Add a rule to exclude Geofolia operations"
 msgstr ""
 
 #. module: ter_analytic_geofolia
@@ -319,6 +341,11 @@ msgstr ""
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_job_view_form
 msgid "Apply stats"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_operation_exclusion_view_search
+msgid "Archived"
 msgstr ""
 
 #. module: ter_analytic_geofolia
@@ -463,6 +490,11 @@ msgid "Contact"
 msgstr ""
 
 #. module: ter_analytic_geofolia
+#: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_operation_exclusion__match_type__contains
+msgid "Contains"
+msgstr ""
+
+#. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid ""
@@ -521,8 +553,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_partner_line__create_uid
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_product_line__create_uid
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_wizard__create_uid
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__create_uid
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__create_uid
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__create_uid
 msgid "Created by"
 msgstr ""
 
@@ -562,8 +594,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_partner_line__create_date
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_product_line__create_date
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_wizard__create_date
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__create_date
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__create_date
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__create_date
 msgid "Created on"
 msgstr ""
 
@@ -738,8 +770,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_partner_line__display_name
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_product_line__display_name
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_wizard__display_name
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__display_name
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__display_name
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -937,6 +969,29 @@ msgstr ""
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_job_view_form
 msgid "Errors"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_line_view_search
+msgid "Excluded"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model:ir.actions.act_window,name:ter_analytic_geofolia.action_geofolia_operation_exclusion
+#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_geofolia_operation_exclusion
+msgid "Excluded Operations"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#. odoo-python
+#: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
+msgid "Excluded by rule: %(rule)s"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_activity_line__exclusion_rule_id
+#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_line_view_search
+msgid "Exclusion Rule"
 msgstr ""
 
 #. module: ter_analytic_geofolia
@@ -1233,18 +1288,6 @@ msgid "Geofolia Code"
 msgstr ""
 
 #. module: ter_analytic_geofolia
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_ter_use_unit__geofolia_name
-msgid "Geofolia Name"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model.fields,help:ter_analytic_geofolia.field_ter_use_unit__geofolia_name
-msgid ""
-"Original name of the field (plot) in Geofolia. Kept apart from the name "
-"generated by Odoo."
-msgstr ""
-
-#. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_crop_mapping__name
 msgid "Geofolia Crop"
 msgstr ""
@@ -1416,6 +1459,16 @@ msgid "Geofolia Import Wizard"
 msgstr ""
 
 #. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_ter_use_unit__geofolia_name
+msgid "Geofolia Name"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model:ir.model,name:ter_analytic_geofolia.model_geofolia_operation_exclusion
+msgid "Geofolia Operation Exclusion Rule"
+msgstr ""
+
+#. module: ter_analytic_geofolia
 #: model:ir.model,name:ter_analytic_geofolia.model_fsm_order_source_usage
 msgid "Geofolia Original Consumption"
 msgstr ""
@@ -1570,6 +1623,7 @@ msgstr ""
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.equipment_usage_analysis_search
+#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_person_usage_view_search
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_source_usage_view_search
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_employee_line_view_search
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_line_view_search
@@ -1704,8 +1758,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_partner_line__id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_product_line__id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_wizard__id
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__id
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__id
 msgid "ID"
 msgstr ""
 
@@ -1798,6 +1852,11 @@ msgid "Invalid file content: %(error)s"
 msgstr ""
 
 #. module: ter_analytic_geofolia
+#: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_operation_exclusion__match_type__equals
+msgid "Is equal to"
+msgstr ""
+
+#. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_employee_line_view_form
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_employee_line_view_list
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_line_view_form
@@ -1870,8 +1929,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_partner_line__write_uid
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_product_line__write_uid
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_wizard__write_uid
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__write_uid
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__write_uid
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__write_uid
 msgid "Last Updated by"
 msgstr ""
 
@@ -1893,8 +1952,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_partner_line__write_date
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_product_line__write_date
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_wizard__write_date
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__write_date
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__write_date
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_rn_target_code__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -1968,6 +2027,11 @@ msgstr ""
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_crop_mapping__state__mapped
 msgid "Mapped"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__match_type
+msgid "Match Type"
 msgstr ""
 
 #. module: ter_analytic_geofolia
@@ -2104,6 +2168,11 @@ msgid "Normalized Name"
 msgstr ""
 
 #. module: ter_analytic_geofolia
+#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_line_view_search
+msgid "Not Excluded"
+msgstr ""
+
+#. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_crop_mapping__is_non_crop
 #: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_crop_mapping__state__not_crop
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_crop_mapping_view_search
@@ -2137,6 +2206,13 @@ msgid "Operation Name"
 msgstr ""
 
 #. module: ter_analytic_geofolia
+#: model:ir.actions.act_window,name:ter_analytic_geofolia.action_order_person_usage
+#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_order_person_usage_analysis
+#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_person_usage_view_pivot
+msgid "Order person usage"
+msgstr ""
+
+#. module: ter_analytic_geofolia
 #: model:ir.actions.act_window,name:ter_analytic_geofolia.action_fsm_order_source_usage
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order__source_usage_ids
 #: model:ir.ui.menu,name:ter_analytic_geofolia.menu_fsm_order_source_usage
@@ -2164,6 +2240,13 @@ msgstr ""
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.ter_use_unit_view_form
 msgid "Original and Territorial Dates"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model:ir.model.fields,help:ter_analytic_geofolia.field_ter_use_unit__geofolia_name
+msgid ""
+"Original name of the field (plot) in Geofolia. Kept apart from the name "
+"generated by Odoo."
 msgstr ""
 
 #. module: ter_analytic_geofolia
@@ -2503,6 +2586,13 @@ msgid "Rn Target Code"
 msgstr ""
 
 #. module: ter_analytic_geofolia
+#: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_import_activity_line__exclusion_rule_id
+msgid ""
+"Rule that excluded this operation: no work order nor analytic line is "
+"generated for it."
+msgstr ""
+
+#. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_location__geofolia_external_id
 msgid "Same as ter.use_unit.geofolia_external_id (1:1 link)."
 msgstr ""
@@ -2583,6 +2673,11 @@ msgstr ""
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_activity_line__starting_date
 msgid "Starting Date"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_operation_exclusion__match_type__starts_with
+msgid "Starts with"
 msgstr ""
 
 #. module: ter_analytic_geofolia
@@ -2684,6 +2779,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_location__ter_use_unit_id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_line__ter_use_unit_id
 msgid "Territory Use Unit"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__name
+msgid "Text"
+msgstr ""
+
+#. module: ter_analytic_geofolia
+#: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_operation_exclusion__name
+msgid ""
+"Text searched in the Geofolia OperationName. Case and accents are ignored."
 msgstr ""
 
 #. module: ter_analytic_geofolia
@@ -2920,6 +3026,11 @@ msgid "With fieldservice_timesheet, employee times link to this order."
 msgstr ""
 
 #. module: ter_analytic_geofolia
+#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_person_usage_view_search
+msgid "Work Date"
+msgstr ""
+
+#. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.equipment_usage_analysis_search
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.harvest_usage_analysis_search
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.product_usage_analysis_search
@@ -3012,97 +3123,4 @@ msgstr ""
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "matched by product name"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__active
-msgid "Active"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model_terms:ir.actions.act_window,help:ter_analytic_geofolia.action_geofolia_operation_exclusion
-msgid ""
-"Activities whose OperationName matches a rule are kept in the\n"
-"                import lines, but no work order nor analytic line is created."
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model_terms:ir.actions.act_window,help:ter_analytic_geofolia.action_geofolia_operation_exclusion
-msgid "Add a rule to exclude Geofolia operations"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_operation_exclusion_view_search
-msgid "Archived"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_operation_exclusion__match_type__contains
-msgid "Contains"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_line_view_search
-msgid "Excluded"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.actions.act_window,name:ter_analytic_geofolia.action_geofolia_operation_exclusion
-#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_geofolia_operation_exclusion
-msgid "Excluded Operations"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#. odoo-python
-#: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
-msgid "Excluded by rule: %(rule)s"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_activity_line__exclusion_rule_id
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_line_view_search
-msgid "Exclusion Rule"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model,name:ter_analytic_geofolia.model_geofolia_operation_exclusion
-msgid "Geofolia Operation Exclusion Rule"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_operation_exclusion__match_type__equals
-msgid "Is equal to"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__match_type
-msgid "Match Type"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_activity_line_view_search
-msgid "Not Excluded"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_import_activity_line__exclusion_rule_id
-msgid ""
-"Rule that excluded this operation: no work order nor analytic line is "
-"generated for it."
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_operation_exclusion__match_type__starts_with
-msgid "Starts with"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__name
-msgid "Text"
-msgstr ""
-
-#. module: ter_analytic_geofolia
-#: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_operation_exclusion__name
-msgid ""
-"Text searched in the Geofolia OperationName. Case and accents are ignored."
 msgstr ""

@@ -3,14 +3,15 @@
 
     <!-- Tree view -->
     <record id="fsm_order_person_usage_view_list" model="ir.ui.view">
-        <field name="name">fsm.order.person.usage.tree</field>
+        <field name="name">fsm.order.person.usage.list</field>
         <field name="model">fsm.order.person.usage</field>
         <field name="arch" type="xml">
-            <list editable="bottom">
+            <list editable="bottom" open_form_view="1">
                 <field name="from_geofolia" column_invisible="1" />
                 <field name="sequence" widget="handle" />
                 <field name="person_id" optional="show" />
-                <field name="name" readonly="from_geofolia" />
+                <field name="date_start" optional="show"/>
+                <field name="fsm_order_id" optional="show"/>
                 <field name="hours" widget="float_time" readonly="from_geofolia" />
                 <field name="geofolia_employee_id" optional="hide" readonly="1" />
             </list>
@@ -41,5 +42,50 @@
             </form>
         </field>
     </record>
+
+    <record id="fsm_order_person_usage_view_search" model="ir.ui.view">
+        <field name="name">fsm.order.product.usage.analysis.search</field>
+        <field name="model">fsm.order.person.usage</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="person_id"/>
+                <field name="fsm_order_id"/>
+                <field name="geofolia_employee_id"/>
+                <field name="name"/>
+                <filter name="filter_date_start"
+                    string="Work Date"
+                    date="date_start"/>
+                <group string="Group By">
+                    <filter name="by_person_id" context="{'group_by': 'person_id'}"/>
+                    <filter name="by_fsm_order_id" context="{'group_by': 'fsm_order_id'}"/>
+                    <filter name="by_date_start" context="{'group_by': 'date_start'}"/>
+                    <filter name="by_geofolia_employee_id" context="{'group_by': 'geofolia_employee_id'}"/>
+                  </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="fsm_order_person_usage_view_pivot" model="ir.ui.view">
+        <field name="name">fsm.order.person.usage.pivot</field>
+        <field name="model">fsm.order.person.usage</field>
+        <field name="arch" type="xml">
+            <pivot string="Order person usage">
+                <field name="person_id" type="row"/>
+                <field name="date_start" type="col" interval="month"/>
+                <field name="hours" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_order_person_usage" model="ir.actions.act_window">
+        <field name="name">Order person usage</field>
+        <field name="res_model">fsm.order.person.usage</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="view_id" ref="fsm_order_person_usage_view_list"/>
+        <field name="search_view_id" ref="fsm_order_person_usage_view_search"/>
+    </record>
+
+    <menuitem id="menu_order_person_usage_analysis" name="Order person usage"
+              parent="menu_usage_analysis" action="action_order_person_usage" sequence="50"/>
 
 </odoo>
