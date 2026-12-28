@@ -1,7 +1,11 @@
 # 2024 Moval Agroingeniería
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html)
 
+import logging
+
 from odoo import fields, models, _
+
+_logger = logging.getLogger(__name__)
 
 
 class TerGisParcelModel(models.Model):
@@ -46,6 +50,63 @@ class TerGisParcelModel(models.Model):
         max_width=_aerial_image_size_small,
         max_height=_aerial_image_size_small,
         related='parcel_id.aerial_image_small',)
+
+    def init(self):
+        _logger.info('Creating ter_gis_parcel_model SQL view')
+        # Check ter_gis_parcel table
+        self.env.cr.execute("""
+            SELECT EXISTS(
+                SELECT 1 FROM information_schema.tables
+                WHERE table_name = 'ter_gis_parcel'
+            )
+        """)
+        if not self.env.cr.fetchone()[0]:
+            _logger.info(
+                'ter_gis_parcel table does not exist yet — '
+                'skipping ter_gis_parcel_model view creation'
+            )
+            return
+        # Check ter_parcel table (source for partner_id, active)
+        self.env.cr.execute("""
+            SELECT EXISTS(
+                SELECT 1 FROM information_schema.tables
+                WHERE table_name = 'ter_parcel'
+            )
+        """)
+        if not self.env.cr.fetchone()[0]:
+            _logger.info(
+                'ter_parcel table does not exist yet — '
+                'skipping ter_gis_parcel_model view creation'
+            )
+            return
+        # Validate geometry column exists in ter_gis_parcel
+        self.env.cr.execute("""
+            SELECT EXISTS(
+                SELECT 1 FROM information_schema.columns
+                WHERE table_name = 'ter_gis_parcel' AND column_name = 'geom'
+            )
+        """)
+        if not self.env.cr.fetchone()[0]:
+            _logger.info(
+                'ter_gis_parcel.geom column does not exist yet — '
+                'skipping ter_gis_parcel_model view creation'
+            )
+            return
+        self.env.cr.execute("""
+            CREATE OR REPLACE VIEW ter_gis_parcel_model AS (
+                SELECT ROW_NUMBER() OVER() AS id, tgp.name,
+                       postgis.st_asgeojson(tgp.geom) AS geom_geojson,
+                       tp.id AS parcel_id,
+                       tp.partner_id AS partner_id,
+                       tp.active AS is_active
+                  FROM ter_gis_parcel tgp
+                  LEFT JOIN ter_parcel tp
+                    ON tgp.name = tp.name
+                 WHERE tp.partner_id IS NOT NULL
+                    OR tp.partner_id IS NULL
+                 ORDER BY tgp.name
+            )
+        """)
 
     def _compute_diff_areas_threshold_exceeded_str(self):
         for record in self:

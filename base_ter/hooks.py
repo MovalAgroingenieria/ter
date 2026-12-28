@@ -65,7 +65,7 @@ def post_init_hook(cr, registry):
         """)
     # Creation of SQL views.
     env.cr.execute("""
-        CREATE VIEW ter_gis_parcel_model AS (
+        CREATE OR REPLACE VIEW ter_gis_parcel_model AS (
         SELECT ROW_NUMBER() OVER() AS id, tgp.name,
         postgis.st_asgeojson(tgp.geom) AS geom_geojson,
         tp.id AS parcel_id,
