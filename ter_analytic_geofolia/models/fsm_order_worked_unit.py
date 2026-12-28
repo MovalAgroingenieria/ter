@@ -32,6 +32,7 @@ class FsmOrderWorkedUnit(models.Model):
     billing_partner_id = fields.Many2one(
         comodel_name="res.partner",
         string="Billing Holder",
+        domain=[("fsm_location", "=", False)],
         related="use_unit_id.billing_partner_id",
         store=True,
         index=True,

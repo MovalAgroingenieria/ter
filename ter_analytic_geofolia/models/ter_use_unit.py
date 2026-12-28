@@ -55,6 +55,9 @@ class TerUseUnit(models.Model):
     geofolia_dates_adjusted = fields.Boolean(
         compute="_compute_geofolia_dates_adjusted", store=True
     )
+    billing_partner_id = fields.Many2one(
+        domain=[("fsm_location", "=", False)],
+    )
 
     @api.depends(
         "geofolia_sowing_date", "geofolia_harvest_date", "date_start", "date_end"
