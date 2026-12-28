@@ -41,6 +41,12 @@ class FsmOrderEquipmentUsage(models.Model):
         string="Geofolia Equipment ID",
         index=True,
     )
+    account_analytic_id = fields.Many2one(
+        comodel_name="account.analytic.account",
+        check_company=True,
+        related="equipment_id.account_analytic_id",
+        store=True,
+    )
 
     @api.depends("name", "hours")
     def _compute_display_name(self):

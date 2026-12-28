@@ -5,7 +5,7 @@
         <field name="model">fsm.equipment</field>
         <field name="inherit_id" ref="fieldservice.fsm_equipment_form_view"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='name']" position="after">
+            <xpath expr="//field[@name='parent_id']" position="before">
                 <field name="geofolia_external_id" string="Geofolia ID" readonly="1"/>
             </xpath>
             <xpath expr="//notebook/page[field[@name='child_ids']]" position="attributes">
@@ -13,6 +13,9 @@
             </xpath>
             <xpath expr="//notebook/page/field[@name='child_ids']" position="attributes">
                 <attribute name="string">Child Equipment</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="account_analytic_id"/>
             </xpath>
         </field>
     </record>
@@ -24,6 +27,9 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='name']" position="after">
                 <field name="geofolia_external_id" string="Geofolia ID" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="account_analytic_id" optional="show"/>
             </xpath>
         </field>
     </record>

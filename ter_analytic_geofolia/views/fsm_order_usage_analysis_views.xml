@@ -187,6 +187,7 @@
                 <group string="Group By">
                     <filter name="by_order" string="Work Order" context="{'group_by': 'fsm_order_id'}"/>
                     <filter name="by_equipment" string="Equipment" context="{'group_by': 'equipment_id'}"/>
+                    <filter name="account_analytic_id" string="Analytic account" context="{'group_by': 'account_analytic_id'}"/>
                 </group>
             </search>
         </field>
