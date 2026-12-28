@@ -2,20 +2,16 @@
 # 2026 Moval Agroingeniería
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
+from odoo.tools.sql import table_kind
+
 
 def migrate(cr, version):
-    """Ensure the ter_gis_parcel_model SQL view exists.
+    """Create the GIS parcel view when missing from an installed database."""
+    if table_kind(cr, 'ter_gis_parcel_model') in ('v', 'm'):
+        return
 
-    In some production installations the post_init_hook created the GIS
-    tables (ter_gis_parcel, ter_gis_property) but failed before creating
-    the SQL view ter_gis_parcel_model, causing repeated errors:
-        Model ter.gis.parcel.model has no table.
-
-    This migration recreates the view so that the model has a backing
-    table regardless of whether the post_init_hook ran successfully.
-    """
     cr.execute("""
-        CREATE OR REPLACE VIEW ter_gis_parcel_model AS (
+        CREATE VIEW ter_gis_parcel_model AS (
             SELECT ROW_NUMBER() OVER() AS id, tgp.name,
                    postgis.st_asgeojson(tgp.geom) AS geom_geojson,
                    tp.id AS parcel_id,

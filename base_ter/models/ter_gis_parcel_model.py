@@ -1,11 +1,8 @@
 # 2024 Moval Agroingeniería
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html)
 
-import logging
-
 from odoo import fields, models, _
-
-_logger = logging.getLogger(__name__)
+from odoo.tools.sql import table_kind
 
 
 class TerGisParcelModel(models.Model):
@@ -52,7 +49,9 @@ class TerGisParcelModel(models.Model):
         related='parcel_id.aerial_image_small',)
 
     def init(self):
-        _logger.info('Creating ter_gis_parcel_model SQL view')
+        if table_kind(self.env.cr, 'ter_gis_parcel_model') in ('v', 'm'):
+            return
+
         # Check ter_gis_parcel table
         self.env.cr.execute("""
             SELECT EXISTS(
@@ -61,10 +60,6 @@ class TerGisParcelModel(models.Model):
             )
         """)
         if not self.env.cr.fetchone()[0]:
-            _logger.info(
-                'ter_gis_parcel table does not exist yet — '
-                'skipping ter_gis_parcel_model view creation'
-            )
             return
         # Check ter_parcel table (source for partner_id, active)
         self.env.cr.execute("""
@@ -74,10 +69,6 @@ class TerGisParcelModel(models.Model):
             )
         """)
         if not self.env.cr.fetchone()[0]:
-            _logger.info(
-                'ter_parcel table does not exist yet — '
-                'skipping ter_gis_parcel_model view creation'
-            )
             return
         # Validate geometry column exists in ter_gis_parcel
         self.env.cr.execute("""
@@ -87,13 +78,9 @@ class TerGisParcelModel(models.Model):
             )
         """)
         if not self.env.cr.fetchone()[0]:
-            _logger.info(
-                'ter_gis_parcel.geom column does not exist yet — '
-                'skipping ter_gis_parcel_model view creation'
-            )
             return
         self.env.cr.execute("""
-            CREATE OR REPLACE VIEW ter_gis_parcel_model AS (
+            CREATE VIEW ter_gis_parcel_model AS (
                 SELECT ROW_NUMBER() OVER() AS id, tgp.name,
                        postgis.st_asgeojson(tgp.geom) AS geom_geojson,
                        tp.id AS parcel_id,
