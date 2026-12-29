@@ -32,9 +32,7 @@ class GeofoliaOperationExclusion(models.Model):
         default="contains",
         required=True,
     )
-    company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company
-    )
+    company_id = fields.Many2one("res.company")
     active = fields.Boolean(default=True)
     note = fields.Text()
 
@@ -56,7 +54,9 @@ class GeofoliaOperationExclusion(models.Model):
     @api.model
     def _find_rule(self, operation_name, company):
         """Return the first active rule of ``company`` matching the name."""
-        rules = self.search([("company_id", "=", company.id)])
+        rules = self.search(
+            ["|", ("company_id", "=", company.id), ("company_id", "=", False)]
+        )
         for rule in rules:
             if rule._matches(operation_name):  # pylint: disable=protected-access
                 return rule
