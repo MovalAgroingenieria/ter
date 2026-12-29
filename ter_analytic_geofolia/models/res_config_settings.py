@@ -56,3 +56,10 @@ class ResConfigSettings(models.TransientModel):
         readonly=False,
         string="Geofolia default crop",
     )
+    geofolia_default_analytic_plan_id = fields.Many2one(
+        comodel_name="account.analytic.plan",
+        related="company_id.geofolia_default_analytic_plan_id",
+        string="Geofolia default analytic plan",
+        readonly=False,
+        domain="[('company_id', 'in', [company_id, False])]",
+    )

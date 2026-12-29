@@ -6,20 +6,22 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 09:23+0000\n"
-"PO-Revision-Date: 2026-12-28 09:23+0000\n"
+"POT-Creation-Date: 2026-12-29 15:13+0000\n"
+"PO-Revision-Date: 2026-12-29 16:48+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ca_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.10\n"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/fsm_order.py:0
 msgid "- %(name)s (current stage: %(stage)s)"
-msgstr ""
+msgstr "- %(name)s (etapa actual: %(stage)s)"
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.report_fsm_order_document
@@ -138,15 +140,13 @@ msgstr "Ya existe una ubicación con esta unidad de uso de territorio."
 #. module: ter_analytic_geofolia
 #: model:ir.model.constraint,message:ter_analytic_geofolia.constraint_geofolia_crop_mapping_crop_company_name_unique
 msgid "A mapping already exists for this Geofolia crop and company."
-msgstr ""
-"Ja existeix una equivalència per a aquest cultiu de Geofolia i aquesta "
-"empresa."
+msgstr "Ja existeix una equivalència per a aquest cultiu de Geofolia i aquesta empresa."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_crop_mapping.py:0
 msgid "A non-crop entry cannot have an Odoo crop."
-msgstr ""
+msgstr "No es pot assignar un cultiu d'Odoo a una entrada que no és de cultiu."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.constraint,message:ter_analytic_geofolia.constraint_res_partner_geofolia_res_partner_external_id_uniq
@@ -177,6 +177,12 @@ msgid ""
 "\n"
 "Work orders imported from Geofolia are created as already executed (completed). To delete one, move it back to the \"%(stage)s\" stage first."
 msgstr ""
+"Una ordre de treball només es pot eliminar mentre es troba a l'etapa \"%(stage)s\". Les ordres següents són en una altra etapa:\n"
+"\n"
+"%(details)s\n"
+"\n"
+"Les ordres de treball importades des de Geofolia es creen com a ja executades (completades). Per eliminar-ne una, torna-la primer a l'etapa "
+"\"%(stage)s\"."
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_job_view_form
@@ -207,9 +213,8 @@ msgid ""
 "Activities whose OperationName matches a rule are kept in the\n"
 "                import lines, but no work order nor analytic line is created."
 msgstr ""
-"Les activitats amb un OperationName que coincideix amb una regla es "
-"conserven a les línies d'importació, però no es crea cap ordre de treball ni"
-" apunt analític."
+"Les activitats amb un OperationName que coincideix amb una regla es conserven a les línies d'importació, però no es crea cap ordre de "
+"treball ni apunt analític."
 
 #. module: ter_analytic_geofolia
 #: model:ir.ui.menu,name:ter_analytic_geofolia.menu_geofolia_import_activity_detail
@@ -259,7 +264,7 @@ msgstr "Empleats d'activitat (aplicar des d'aquí)"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Activity has no date."
-msgstr ""
+msgstr "L'activitat no té data."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_person_usage__date_start
@@ -281,7 +286,7 @@ msgstr "Dates de Geofolia ajustades"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Already up to date."
-msgstr ""
+msgstr "Ja està actualitzat."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.constraint,message:ter_analytic_geofolia.constraint_account_analytic_line_geofolia_analytic_external_id_uniq
@@ -304,10 +309,20 @@ msgid "An equipment with this analytic account already exists."
 msgstr "Ya existeix un equipament amb aquest compte analitic"
 
 #. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_ter_use_unit__account_id
+msgid "Analytic Account"
+msgstr "Compte analític"
+
+#. module: ter_analytic_geofolia
 #: model:ir.model,name:ter_analytic_geofolia.model_account_analytic_line
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_activity_employee_line__analytic_line_id
 msgid "Analytic Line"
 msgstr "Línia analítica"
+
+#. module: ter_analytic_geofolia
+#: model:ir.model,name:ter_analytic_geofolia.model_account_analytic_plan
+msgid "Analytic Plans"
+msgstr "Plans analítics"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_equipment__account_analytic_id
@@ -315,6 +330,18 @@ msgstr "Línia analítica"
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.equipment_usage_analysis_search
 msgid "Analytic account"
 msgstr "Compte analitic"
+
+#. module: ter_analytic_geofolia
+#: model:ir.model.fields,help:ter_analytic_geofolia.field_ter_use_unit__account_id
+msgid "Analytic account for cost/revenue tracking of this territorial unit."
+msgstr "Compte analític per al seguiment de costos i ingressos d'aquesta unitat territorial."
+
+#. module: ter_analytic_geofolia
+#: model:ir.model.fields,help:ter_analytic_geofolia.field_res_company__geofolia_default_analytic_plan_id
+#: model:ir.model.fields,help:ter_analytic_geofolia.field_res_config_settings__geofolia_default_analytic_plan_id
+#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
+msgid "Analytic plan used for the analytic accounts created or assigned when importing territorial units from Geofolia."
+msgstr "Pla analític utilitzat per als comptes analítics creats o assignats en importar unitats territorials des de Geofolia."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_import_job__apply_state__done
@@ -416,22 +443,33 @@ msgstr "Cancel·lar"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/hooks.py:0
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelat"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/wizards/import_wizard.py:0
 msgid "Cannot autodetect JSON type. Choose it manually."
-msgstr ""
+msgstr "No es pot autodetectar el tipus de JSON. Selecciona'l manualment."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid ""
-"Cannot create a parcel for Geofolia field %(field)s: municipality %(city)s "
-"(code %(code)s) could not be found or created. Set a default municipality in"
-" the Geofolia settings."
+"Cannot create a parcel for Geofolia field %(field)s: municipality %(city)s (code %(code)s) could not be found or created. Set a default "
+"municipality in the Geofolia settings."
 msgstr ""
+"No es pot crear una parcel·la per al camp de Geofolia %(field)s: no s'ha pogut trobar ni crear el municipi %(city)s (codi %(code)s). "
+"Estableix un municipi per defecte a la configuració de Geofolia."
+
+#. module: ter_analytic_geofolia
+#. odoo-python
+#: code:addons/ter_analytic_geofolia/models/ter_use_unit.py:0
+msgid ""
+"Cannot generate the analytic account for the territorial use unit %(unit)s.\n"
+"Missing required data: %(fields)s."
+msgstr ""
+"No es pot generar el compte analític per a la unitat d'ús territorial %(unit)s.\n"
+"Falten dades obligatòries: %(fields)s."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
@@ -477,6 +515,7 @@ msgid "Companies"
 msgstr "Companyies"
 
 #. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_account_analytic_plan__company_id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_source_usage__company_id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_crop_mapping__company_id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_operation_exclusion__company_id
@@ -491,27 +530,21 @@ msgstr "Empresa relacionada amb aquest comunicat de treball"
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_company__geofolia_default_company_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_config_settings__geofolia_default_company_id
-msgid ""
-"Company set on fsm.order when created by a Geofolia import. If empty, the "
-"current user's company is used (default behaviour)."
+msgid "Company set on fsm.order when created by a Geofolia import. If empty, the current user's company is used (default behaviour)."
 msgstr ""
-"Companyia assignada al part creat mitjançant una importació de Geofolia. Si "
-"no es configura, s’utilitza la companyia activa de l’usuari."
+"Companyia assignada al part creat mitjançant una importació de Geofolia. Si no es configura, s’utilitza la companyia activa de l’usuari."
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
-msgid ""
-"Company set on the fsm.order (Parte) created by a Geofolia import. If empty,"
-" the current user's company is used."
+msgid "Company set on the fsm.order (Parte) created by a Geofolia import. If empty, the current user's company is used."
 msgstr ""
-"Companyia assignada al part creat mitjançant una importació de Geofolia. Si "
-"no es configura, s’utilitza la companyia activa de l’usuari."
+"Companyia assignada al part creat mitjançant una importació de Geofolia. Si no es configura, s’utilitza la companyia activa de l’usuari."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/hooks.py:0
 msgid "Completed"
-msgstr ""
+msgstr "Completat"
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_source_usage_view_search
@@ -531,10 +564,8 @@ msgstr "Conté"
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
-msgid ""
-"Could not determine or create a parcel for this field (no geometry match and"
-" no municipality to create one)."
-msgstr ""
+msgid "Could not determine or create a parcel for this field (no geometry match and no municipality to create one)."
+msgstr "No s'ha pogut determinar ni crear una parcel·la per a aquest camp (no hi ha coincidència de geometria ni municipi per crear-ne una)."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_import_activity_employee_line__sync_state__created
@@ -567,7 +598,7 @@ msgstr "Creados / Actualizados"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Created analytic line."
-msgstr ""
+msgstr "Línia analítica creada."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_equipment_usage__create_uid
@@ -596,13 +627,13 @@ msgstr "Creat per"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Created equipment."
-msgstr ""
+msgstr "Equip creat."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Created field service person."
-msgstr ""
+msgstr "Persona del servei de camp creada."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_ter_parcel__geofolia_created
@@ -637,19 +668,19 @@ msgstr "Creat el"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Created partner."
-msgstr ""
+msgstr "Contacte creat."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Created product."
-msgstr ""
+msgstr "Producte creat."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Created use unit."
-msgstr ""
+msgstr "Unitat territorial creada."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_line__crop_mapping_id
@@ -687,8 +718,7 @@ msgstr "Unitat d'ús no trobada"
 
 #. module: ter_analytic_geofolia
 #: model:ir.actions.act_window,name:ter_analytic_geofolia.action_worked_unit_analysis
-#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_worked_unit_analysis
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_form
+#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_worked_unit_analysis model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_form
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.report_fsm_order_document
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.worked_unit_pivot
 msgid "Crop Units"
@@ -698,18 +728,14 @@ msgstr "Unitats de cultiu"
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_company__geofolia_default_use_type_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_config_settings__geofolia_default_use_type_id
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
-msgid ""
-"Crop assigned to new territorial units imported from Geofolia when they have"
-" no crop."
-msgstr ""
-"Cultiu assignat a les noves unitats territorials importades de Geofolia quan"
-" no tenen cultiu."
+msgid "Crop assigned to new territorial units imported from Geofolia when they have no crop."
+msgstr "Cultiu assignat a les noves unitats territorials importades de Geofolia quan no tenen cultiu."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_line.py:0
 msgid "Crop mapping pending review: %(crop)s."
-msgstr ""
+msgstr "Assignació de cultiu pendent de revisió: %(crop)s."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_line__dates_adjusted
@@ -725,9 +751,7 @@ msgstr "Ubicació FSM per defecte (Activitats)"
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_company__geofolia_default_fsm_location_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_config_settings__geofolia_default_fsm_location_id
 msgid "Default FSM location for fsm.order created from Geofolia activities."
-msgstr ""
-"Ubicació de Field Service per defecte per als parts creats des d'activitats "
-"de Geofolia."
+msgstr "Ubicació de Field Service per defecte per als parts creats des d'activitats de Geofolia."
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
@@ -738,8 +762,12 @@ msgstr "Compte analític per defecte (Activitats / parts d'hores)"
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_company__geofolia_default_analytic_account_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_config_settings__geofolia_default_analytic_account_id
 msgid "Default analytic account for activity timesheets (Odoo 18)."
-msgstr ""
-"Compte analític per defecte per als parts d'hores d'activitat (Odoo 18)."
+msgstr "Compte analític per defecte per als parts d'hores d'activitat (Odoo 18)."
+
+#. module: ter_analytic_geofolia
+#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
+msgid "Default analytic plan"
+msgstr "Pla analític per defecte"
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
@@ -782,18 +810,12 @@ msgstr "Parcel·la per defecte (camps sense geometria)"
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_company__geofolia_default_parcel_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_config_settings__geofolia_default_parcel_id
 msgid "Default parcel for ter.use_unit when Fields have no geometry."
-msgstr ""
-"Parcel·la per defecte per a ter.use_unit quan els recintes no tenen "
-"geometria."
+msgstr "Parcel·la per defecte per a ter.use_unit quan els recintes no tenen geometria."
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
-msgid ""
-"Default parcel for ter.use_unit when importing Geofolia Fields without "
-"geometry."
-msgstr ""
-"Parcel·la per defecte per a ter.use_unit en importar Recintes de Geofolia "
-"sense geometria."
+msgid "Default parcel for ter.use_unit when importing Geofolia Fields without geometry."
+msgstr "Parcel·la per defecte per a ter.use_unit en importar Recintes de Geofolia sense geometria."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_equipment_usage__display_name
@@ -1029,7 +1051,7 @@ msgstr "Operacions excloses"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Excluded by rule: %(rule)s"
-msgstr ""
+msgstr "Exclòs per la regla: %(rule)s"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_activity_line__exclusion_rule_id
@@ -1061,36 +1083,27 @@ msgstr "ID extern de la importació Geofolia (Equips). Evita duplicats."
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_ter_use_unit__geofolia_external_id
 msgid "External ID from Geofolia (Field) import. Prevents duplicate imports."
-msgstr ""
-"ID extern de la importació de Geofolia (Recinte). Evita importacions "
-"duplicades."
+msgstr "ID extern de la importació de Geofolia (Recinte). Evita importacions duplicades."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_fee__geofolia_external_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_partner__geofolia_external_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_users__geofolia_external_id
-msgid ""
-"External ID from Geofolia (Partners) import. Prevents duplicate imports."
-msgstr ""
-"ID extern de la importació de Geofolia (Tercers). Evita importacions "
-"duplicades."
+msgid "External ID from Geofolia (Partners) import. Prevents duplicate imports."
+msgstr "ID extern de la importació de Geofolia (Tercers). Evita importacions duplicades."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_account_analytic_line__geofolia_external_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_hr_employee__geofolia_external_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_product_product__geofolia_external_id
 msgid "External ID from Geofolia import. Prevents duplicate imports."
-msgstr ""
-"ID extern de la importació de Geofolia. Evita importacions duplicades."
+msgstr "ID extern de la importació de Geofolia. Evita importacions duplicades."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order__geofolia_activity_id
-msgid ""
-"External ID of the Geofolia activity that created this order. Used to re-"
-"sync the order on re-import instead of duplicating it."
+msgid "External ID of the Geofolia activity that created this order. Used to re-sync the order on re-import instead of duplicating it."
 msgstr ""
-"ID extern de l'activitat de Geofolia que va crear aquest part. S'utilitza "
-"per resincronitzar el part en reimportar en lloc de duplicar-lo."
+"ID extern de l'activitat de Geofolia que va crear aquest part. S'utilitza per resincronitzar el part en reimportar en lloc de duplicar-lo."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_line__external_uuid
@@ -1153,7 +1166,7 @@ msgstr "Parts"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "FSM Orders (Activities)"
-msgstr ""
+msgstr "Parts (Activitats)"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_job__fsm_order_ids
@@ -1163,24 +1176,18 @@ msgstr "Parts (d'activitats)"
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
 msgid ""
-"Fallback location for fsm.order when the activity's plot (CropZoneIds) is "
-"not yet imported. If Fields are imported first, the order uses the plot's "
-"fsm.location."
+"Fallback location for fsm.order when the activity's plot (CropZoneIds) is not yet imported. If Fields are imported first, the order uses the "
+"plot's fsm.location."
 msgstr ""
-"Ubicació alternativa per a fsm.order quan la parcel·la de l'activitat "
-"(CropZoneIds) encara no s'ha importat. Si primer s'importen els Recintes, el"
-" part utilitza la fsm.location de la parcel·la."
+"Ubicació alternativa per a fsm.order quan la parcel·la de l'activitat (CropZoneIds) encara no s'ha importat. Si primer s'importen els "
+"Recintes, el part utilitza la fsm.location de la parcel·la."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_company__geofolia_default_municipality_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_config_settings__geofolia_default_municipality_id
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
-msgid ""
-"Fallback municipality used to create a parcel when a Geofolia Field's city "
-"does not match an existing municipality."
-msgstr ""
-"Municipi alternatiu utilitzat per crear una parcel·la quan la ciutat d'un "
-"Recinte de Geofolia no coincideix amb un municipi existent."
+msgid "Fallback municipality used to create a parcel when a Geofolia Field's city does not match an existing municipality."
+msgstr "Municipi alternatiu utilitzat per crear una parcel·la quan la ciutat d'un Recinte de Geofolia no coincideix amb un municipi existent."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_activity_line__farm_identification_code
@@ -1192,32 +1199,24 @@ msgstr "NIF d'explotació"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_import_line__farm_identification_code
-msgid ""
-"Farm identification from Geofolia (Fields). Links workers to locations."
-msgstr ""
-"Identificació d'explotació de Geofolia (Recintes). Vincula treballadors amb "
-"ubicacions."
+msgid "Farm identification from Geofolia (Fields). Links workers to locations."
+msgstr "Identificació d'explotació de Geofolia (Recintes). Vincula treballadors amb ubicacions."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_import_equipment_line__farm_identification_code
-msgid ""
-"Farm identification from Geofolia; same EquipmentId can appear per farm."
-msgstr ""
-"Identificació d'explotació de Geofolia; el mateix EquipmentId pot aparèixer "
-"per explotació."
+msgid "Farm identification from Geofolia; same EquipmentId can appear per farm."
+msgstr "Identificació d'explotació de Geofolia; el mateix EquipmentId pot aparèixer per explotació."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_import_product_line__farm_identification_code
 msgid "Farm identification from Geofolia; same SupplyId can appear per farm."
-msgstr ""
-"Identificació d'explotació de Geofolia; el mateix SupplyId pot aparèixer per"
-" explotació."
+msgstr "Identificació d'explotació de Geofolia; el mateix SupplyId pot aparèixer per explotació."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/hooks.py:0
 msgid "Field Service"
-msgstr ""
+msgstr "Servei de camp"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model,name:ter_analytic_geofolia.model_fsm_equipment
@@ -1243,7 +1242,7 @@ msgstr "Trabajador de campo"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Field service person not found."
-msgstr ""
+msgstr "No s'ha trobat la persona del servei de camp."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_import_job__import_type__fields
@@ -1308,17 +1307,13 @@ msgstr "Activitats"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_location__geofolia_default
-msgid ""
-"Generic location used for all Geofolia work orders. It cannot be deleted "
-"while a company points to it."
-msgstr ""
+msgid "Generic location used for all Geofolia work orders. It cannot be deleted while a company points to it."
+msgstr "Ubicació genèrica utilitzada per a totes les ordres de treball de Geofolia. No es pot suprimir mentre una companyia hi apunti."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
-#: code:addons/ter_analytic_geofolia/hooks.py:0
-#: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
-#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_geofolia_import
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_location_form_view
+#: code:addons/ter_analytic_geofolia/hooks.py:0 code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
+#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_geofolia_import model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_location_form_view
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_person_form
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.ter_use_unit_view_form
@@ -1388,7 +1383,7 @@ msgstr "ID d'empleat Geofolia"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Geofolia Equipment %(ext_id)s"
-msgstr ""
+msgstr "Geofolia Equipament %(ext_id)s"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_equipment_usage__geofolia_equipment_id
@@ -1399,7 +1394,7 @@ msgstr "ID d'equipament Geofolia"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Geofolia Field %(ext_id)s"
-msgstr ""
+msgstr "Parcel·la de Geofolia %(ext_id)s"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_ter_use_unit__geofolia_harvest_date
@@ -1435,8 +1430,7 @@ msgstr "Año cosecha Geofolia"
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_location_form_view
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_location_list_view
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_location_search_view
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_person_form
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_person_list
+#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_person_form model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_person_list
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_person_search_view
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.hr_timesheet_report_search
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.product_category_form_view
@@ -1458,8 +1452,7 @@ msgstr "ID Geofolia"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
-#: code:addons/ter_analytic_geofolia/wizards/import_wizard.py:0
-#: model:ir.model,name:ter_analytic_geofolia.model_geofolia_import_job
+#: code:addons/ter_analytic_geofolia/wizards/import_wizard.py:0 model:ir.model,name:ter_analytic_geofolia.model_geofolia_import_job
 #: model:res.groups,name:ter_analytic_geofolia.group_geofolia_import
 msgid "Geofolia Import"
 msgstr "Importació Geofolia"
@@ -1579,15 +1572,13 @@ msgstr "ID de subministrament Geofolia"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Geofolia activity"
-msgstr ""
+msgstr "Geofolia activitat"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_line.py:0
-msgid ""
-"Geofolia dates: %(start)s / %(end)s. Territorial dates: %(applied_start)s / "
-"%(applied_end)s."
-msgstr ""
+msgid "Geofolia dates: %(start)s / %(end)s. Territorial dates: %(applied_start)s / %(applied_end)s."
+msgstr "Dates de Geofolia: %(start)s / %(end)s. Dates territorials: %(applied_start)s / %(applied_end)s."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_res_company__geofolia_default_fsm_location_id
@@ -1602,12 +1593,20 @@ msgid "Geofolia default analytic account (timesheets)"
 msgstr "Compte analític per defecte Geofolia (parts d'hores)"
 
 #. module: ter_analytic_geofolia
+#. odoo-python
+#: code:addons/ter_analytic_geofolia/models/ter_use_unit.py:0
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_res_config_settings__geofolia_default_analytic_plan_id
+msgid "Geofolia default analytic plan"
+msgstr "Geofolia pla analític per defecte"
+
+#. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_res_company__geofolia_default_company_id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_res_config_settings__geofolia_default_company_id
 msgid "Geofolia default company (work orders)"
 msgstr "Companyia per defecte de Geofolia per als parts"
 
 #. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_res_company__geofolia_default_analytic_plan_id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_res_company__geofolia_default_use_type_id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_res_config_settings__geofolia_default_use_type_id
 msgid "Geofolia default crop"
@@ -1628,7 +1627,7 @@ msgstr "Producte collit per defecte Geofolia"
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_location__geofolia_default
 msgid "Geofolia default location"
-msgstr ""
+msgstr "Geofolia ubicació per defecte"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_res_company__geofolia_default_municipality_id
@@ -1654,31 +1653,34 @@ msgstr "Dades importades de Geofolia"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
+#: code:addons/ter_analytic_geofolia/models/ter_use_unit.py:0
+msgid "Geofolia name or code"
+msgstr "Geofolia nom o codi"
+
+#. module: ter_analytic_geofolia
+#. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Geofolia partner"
-msgstr ""
+msgstr "Geofolia contacte"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Geofolia product"
-msgstr ""
+msgstr "Geofolia producte"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_product_category__geofolia_external_id
-msgid ""
-"Geofolia supply kind id (SupplyKindId). Products imported from Geofolia with"
-" this kind id are assigned to this category."
+msgid "Geofolia supply kind id (SupplyKindId). Products imported from Geofolia with this kind id are assigned to this category."
 msgstr ""
-"Identificador de la família de subministrament de Geofolia (SupplyKindId). "
-"Els productes importats amb aquest identificador s’assignen a aquesta "
-"categoria."
+"Identificador de la família de subministrament de Geofolia (SupplyKindId). Els productes importats amb aquest identificador s’assignen a "
+"aquesta categoria."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Geofolia worker %(ext_id)s"
-msgstr ""
+msgstr "Geofolia treballador %(ext_id)s"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_line__geography_wkt
@@ -1711,8 +1713,7 @@ msgstr "Err coll."
 #. module: ter_analytic_geofolia
 #: model:ir.actions.act_window,name:ter_analytic_geofolia.action_harvest_usage_analysis
 #: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__fsm_order_source_usage__kind__harvest
-#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_harvest_usage_analysis
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_form
+#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_harvest_usage_analysis model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_form
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.harvest_usage_pivot
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.report_fsm_order_document
 msgid "Harvest"
@@ -1788,7 +1789,7 @@ msgstr "Nom del producte collit de Geofolia."
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Harvests"
-msgstr ""
+msgstr "Collites"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_equipment_usage__hours
@@ -1802,7 +1803,7 @@ msgstr "Hores"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Humidity"
-msgstr ""
+msgstr "Humitat"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_equipment_usage__id
@@ -1898,12 +1899,10 @@ msgstr "Informació"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order_worked_unit__name
-msgid ""
-"Internal fallback label (Geofolia plot code) used when the crop unit could "
-"not be matched. Not shown by default."
+msgid "Internal fallback label (Geofolia plot code) used when the crop unit could not be matched. Not shown by default."
 msgstr ""
-"Etiqueta de reserva interna (codi de parcel·la de Geofolia) utilitzada quan "
-"no s'ha pogut enllaçar la unitat de cultiu. No es mostra per defecte."
+"Etiqueta de reserva interna (codi de parcel·la de Geofolia) utilitzada quan no s'ha pogut enllaçar la unitat de cultiu. No es mostra per "
+"defecte."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
@@ -2038,7 +2037,7 @@ msgstr "Líneas"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Lines with error"
-msgstr ""
+msgstr "Línies amb error"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_source_usage__link_state
@@ -2053,10 +2052,10 @@ msgstr "Vinculat"
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_ter_use_unit__fsm_location_id
 msgid "Linked Field Service location (1:1 with this use unit)."
-msgstr ""
-"Ubicació de Field Service vinculada (1:1 amb aquesta unitat de cultiu)."
+msgstr "Ubicació de Field Service vinculada (1:1 amb aquesta unitat de cultiu)."
 
 #. module: ter_analytic_geofolia
+#: model:ir.model.fields,help:ter_analytic_geofolia.field_account_analytic_line__ter_use_unit_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_location__ter_use_unit_id
 msgid "Linked territory use unit (1:1 with this location)."
 msgstr "Unitat d'ús territorial vinculada (1:1 amb aquesta ubicació)."
@@ -2145,7 +2144,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Missing or invalid 'Information' object."
-msgstr ""
+msgstr "Falta l'objecte «Information» o no és vàlid."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_equipment_usage__name
@@ -2169,10 +2168,9 @@ msgstr "Nom"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
-#: code:addons/ter_analytic_geofolia/hooks.py:0
-#: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
+#: code:addons/ter_analytic_geofolia/hooks.py:0 code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "New"
-msgstr ""
+msgstr "Nou"
 
 #. module: ter_analytic_geofolia
 #: model:ir.actions.act_window,name:ter_analytic_geofolia.action_geofolia_import_wizard_menu
@@ -2209,25 +2207,21 @@ msgstr "Sense acció"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid ""
-"No campaign (date range) could be resolved. Set the harvest year in the "
-"data, create a matching date range, or configure a Geofolia default date "
-"range."
+"No campaign (date range) could be resolved. Set the harvest year in the data, create a matching date range, or configure a Geofolia default "
+"date range."
 msgstr ""
 
 #. module: ter_analytic_geofolia
 #. odoo-python
-#: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
-#: code:addons/ter_analytic_geofolia/wizards/import_wizard.py:0
+#: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0 code:addons/ter_analytic_geofolia/wizards/import_wizard.py:0
 msgid "No file provided."
-msgstr ""
+msgstr "No s'ha proporcionat cap fitxer."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
-msgid ""
-"No work order created. Check activity employees and their processing "
-"messages."
-msgstr ""
+msgid "No work order created. Check activity employees and their processing messages."
+msgstr "No s'ha creat cap ordre de treball. Revisa els empleats de l'activitat i els seus missatges de processament."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_crop_mapping__normalized_name
@@ -2282,8 +2276,7 @@ msgstr "Mà d'obra"
 #. module: ter_analytic_geofolia
 #: model:ir.actions.act_window,name:ter_analytic_geofolia.action_fsm_order_source_usage
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order__source_usage_ids
-#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_fsm_order_source_usage
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_form
+#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_fsm_order_source_usage model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_form
 msgid "Original Consumptions"
 msgstr "Consums originals"
 
@@ -2311,12 +2304,8 @@ msgstr "Dates originals i territorials"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_ter_use_unit__geofolia_name
-msgid ""
-"Original name of the field (plot) in Geofolia. Kept apart from the name "
-"generated by Odoo."
-msgstr ""
-"Nom original de la parcel·la agrícola a Geofolia. Es desa a part del nom "
-"generat per Odoo."
+msgid "Original name of the field (plot) in Geofolia. Kept apart from the name generated by Odoo."
+msgstr "Nom original de la parcel·la agrícola a Geofolia. Es desa a part del nom generat per Odoo."
 
 #. module: ter_analytic_geofolia
 #: model:ir.ui.menu,name:ter_analytic_geofolia.menu_geofolia_import_other_entries
@@ -2332,6 +2321,11 @@ msgstr "Resta d’entrades"
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_worked_unit__partner_id
 msgid "Owner"
 msgstr "Propietari"
+
+#. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_account_analytic_line__parcel_id
+msgid "Parce"
+msgstr "Parcel·la"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model,name:ter_analytic_geofolia.model_ter_parcel
@@ -2394,13 +2388,11 @@ msgstr "Nº contactes processats"
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_ter_use_unit__billing_partner_id
 msgid ""
-"Partner to invoice for this unit. It is the unit holder when there is one; "
-"otherwise it stays empty until set manually or by an import. It can be "
-"edited."
+"Partner to invoice for this unit. It is the unit holder when there is one; otherwise it stays empty until set manually or by an import. It "
+"can be edited."
 msgstr ""
-"Contacte al qual facturar aquesta unitat. Per defecte s'utilitza el titular "
-"de la unitat; si no existeix, queda buit fins que s'assigni manualment o "
-"mitjançant una importació. És editable."
+"Contacte al qual facturar aquesta unitat. Per defecte s'utilitza el titular de la unitat; si no existeix, queda buit fins que s'assigni "
+"manualment o mitjançant una importació. És editable."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
@@ -2474,7 +2466,7 @@ msgstr "Codi de parcel·la de Geofolia."
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Processed"
-msgstr ""
+msgstr "Processat"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_job__processed_count
@@ -2537,17 +2529,13 @@ msgstr "Variants de producte"
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_company__geofolia_default_harvested_product_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_res_config_settings__geofolia_default_harvested_product_id
-msgid ""
-"Product to assign to Harvested product lines when Geofolia sends no id."
-msgstr ""
-"Producte a assignar a les línies de productes collits quan Geofolia no envia"
-" id."
+msgid "Product to assign to Harvested product lines when Geofolia sends no id."
+msgstr "Producte a assignar a les línies de productes collits quan Geofolia no envia id."
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
 msgid "Product to assign when a Harvested product line has no Geofolia id."
-msgstr ""
-"Producte a assignar quan una línia de producte collit no té id de Geofolia."
+msgstr "Producte a assignar quan una línia de producte collit no té id de Geofolia."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order_product_usage__name
@@ -2607,8 +2595,7 @@ msgstr "Texto JSON raw"
 
 #. module: ter_analytic_geofolia
 #: model:ir.actions.act_window,name:ter_analytic_geofolia.action_product_usage_analysis
-#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_product_usage_analysis
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_form
+#: model:ir.ui.menu,name:ter_analytic_geofolia.menu_product_usage_analysis model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_form
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.product_usage_pivot
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.report_fsm_order_document
 msgid "Raw Materials"
@@ -2616,12 +2603,8 @@ msgstr "Matèria primera"
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_job_view_form
-msgid ""
-"Re-apply pending and error lines. Existing records are updated, not "
-"duplicated."
-msgstr ""
-"Reaplica les línies pendents i amb error. Els registres existents "
-"s'actualitzen, no es dupliquen."
+msgid "Re-apply pending and error lines. Existing records are updated, not duplicated."
+msgstr "Reaplica les línies pendents i amb error. Els registres existents s'actualitzen, no es dupliquen."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_import_job__apply_state__ready
@@ -2641,11 +2624,9 @@ msgstr "Actualitzar auditoria de l'origen"
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_job_view_form
 msgid ""
-"Refresh original dates, crop review and consumption details from the stored "
-"JSON without changing campaign limits or aggregated consumptions?"
+"Refresh original dates, crop review and consumption details from the stored JSON without changing campaign limits or aggregated consumptions?"
 msgstr ""
-"Actualitzar les dates originals, la revisió de cultius i el detall de "
-"consums des del JSON desat sense canviar els límits de campanya ni els "
+"Actualitzar les dates originals, la revisió de cultius i el detall de consums des del JSON desat sense canviar els límits de campanya ni els "
 "consums agregats?"
 
 #. module: ter_analytic_geofolia
@@ -2656,9 +2637,7 @@ msgstr "Reprocessar"
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.res_config_settings_view_form
 msgid "Required to create timesheet lines from Geofolia activities (Odoo 18)."
-msgstr ""
-"Necessari per crear línies de part d'hores des d'activitats de Geofolia "
-"(Odoo 18)."
+msgstr "Necessari per crear línies de part d'hores des d'activitats de Geofolia (Odoo 18)."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_line__review_message
@@ -2677,12 +2656,8 @@ msgstr "Codi RN d'objectiu"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_import_activity_line__exclusion_rule_id
-msgid ""
-"Rule that excluded this operation: no work order nor analytic line is "
-"generated for it."
-msgstr ""
-"Regla que ha exclòs aquesta operació: no es genera cap ordre de treball ni "
-"apunt analític."
+msgid "Rule that excluded this operation: no work order nor analytic line is generated for it."
+msgstr "Regla que ha exclòs aquesta operació: no es genera cap ordre de treball ni apunt analític."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_location__geofolia_external_id
@@ -2704,7 +2679,7 @@ msgstr "Seqüència"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Set analytic account (parcel or Geofolia settings)."
-msgstr ""
+msgstr "Estableix el compte analític (parcel·la o configuració de Geofolia)."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order_equipment_usage__from_geofolia
@@ -2713,12 +2688,8 @@ msgstr ""
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order_product_usage__from_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order_usage_mixin__from_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order_worked_unit__from_geofolia
-msgid ""
-"Set when the line was created by the Geofolia import. Locked lines can only "
-"be updated by re-importing."
-msgstr ""
-"Es marca quan la línia va ser creada per la importació de Geofolia. Les "
-"línies bloquejades només es poden actualitzar reimportant."
+msgid "Set when the line was created by the Geofolia import. Locked lines can only be updated by re-importing."
+msgstr "Es marca quan la línia va ser creada per la importació de Geofolia. Les línies bloquejades només es poden actualitzar reimportant."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order__from_geofolia
@@ -2728,9 +2699,7 @@ msgstr "Es marca quan el part va ser creat per la importació de Geofolia."
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_ter_parcel__geofolia_created
 msgid "Set when the parcel was auto-created during a Geofolia Fields import."
-msgstr ""
-"Es marca quan la parcel·la es va crear automàticament durant una importació "
-"de Recintes de Geofolia."
+msgstr "Es marca quan la parcel·la es va crear automàticament durant una importació de Recintes de Geofolia."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__geofolia_import_activity_employee_line__sync_state__skipped
@@ -2800,8 +2769,7 @@ msgstr "Paràmetres del tipus de via"
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order_worked_unit__worked_surface
 msgid "Surface worked on this crop unit in m² (from Geofolia)."
-msgstr ""
-"Superfície treballada en aquesta unitat de cultiu en m² (de Geofolia)."
+msgstr "Superfície treballada en aquesta unitat de cultiu en m² (de Geofolia)."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_activity_employee_line__sync_message
@@ -2844,14 +2812,13 @@ msgstr "Objectiu/Efectes (codis RN)"
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order_product_usage__rn_target_code_id
 msgid "Target/effect of the product application (RNTargetCode from Geofolia)."
-msgstr ""
-"Objectiu o efecte de l’aplicació del producte (RNTargetCode de Geofolia)."
+msgstr "Objectiu o efecte de l’aplicació del producte (RNTargetCode de Geofolia)."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Temperature"
-msgstr ""
+msgstr "Temperatura"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model,name:ter_analytic_geofolia.model_ter_use_unit
@@ -2874,6 +2841,7 @@ msgid "Territorial Unit"
 msgstr "UNITAT TERRITORIAL"
 
 #. module: ter_analytic_geofolia
+#: model:ir.model.fields,field_description:ter_analytic_geofolia.field_account_analytic_line__ter_use_unit_id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_location__ter_use_unit_id
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_geofolia_import_line__ter_use_unit_id
 msgid "Territory Use Unit"
@@ -2886,29 +2854,21 @@ msgstr ""
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_operation_exclusion__name
-msgid ""
-"Text searched in the Geofolia OperationName. Case and accents are ignored."
-msgstr ""
-"Text cercat a l'OperationName de Geofolia. No distingeix majúscules ni "
-"accents."
+msgid "Text searched in the Geofolia OperationName. Case and accents are ignored."
+msgstr "Text cercat a l'OperationName de Geofolia. No distingeix majúscules ni accents."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/fsm_location.py:0
-msgid ""
-"The default Geofolia location cannot be deleted; it is used to create the "
-"imported work orders."
-msgstr ""
+msgid "The default Geofolia location cannot be deleted; it is used to create the imported work orders."
+msgstr "No es pot suprimir la ubicació per defecte de Geofolia; s'utilitza per crear les ordres de treball importades."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
-#: code:addons/ter_analytic_geofolia/models/fsm_order.py:0
-#: code:addons/ter_analytic_geofolia/models/fsm_order_usage_mixin.py:0
+#: code:addons/ter_analytic_geofolia/models/fsm_order.py:0 code:addons/ter_analytic_geofolia/models/fsm_order_usage_mixin.py:0
 #: code:addons/ter_analytic_geofolia/models/ter_use_unit.py:0
-msgid ""
-"These fields come from Geofolia and can only be updated by re-importing from"
-" Geofolia: %(fields)s"
-msgstr ""
+msgid "These fields come from Geofolia and can only be updated by re-importing from Geofolia: %(fields)s"
+msgstr "Aquests camps provenen de Geofolia i només es poden actualitzar reimportant-los des de Geofolia: %(fields)s"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.constraint,message:ter_analytic_geofolia.constraint_geofolia_rn_target_code_code_uniq
@@ -2943,8 +2903,7 @@ msgstr "Aquest producte collit ja ha estat importat en aquest treball."
 #. module: ter_analytic_geofolia
 #: model:ir.model.constraint,message:ter_analytic_geofolia.constraint_fsm_order_source_usage_source_usage_key_unique
 msgid "This original consumption row already exists for the work order."
-msgstr ""
-"Aquesta línia de consum original ja existeix per al comunicat de treball."
+msgstr "Aquesta línia de consum original ja existeix per al comunicat de treball."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.constraint,message:ter_analytic_geofolia.constraint_geofolia_import_partner_line_geofolia_partner_job_ext_uniq
@@ -3001,8 +2960,7 @@ msgstr "Nº total"
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order__worked_surface
 msgid "Total worked surface in m² (from Geofolia CropZones)."
-msgstr ""
-"Superfície total treballada en m² (de les zones de cultiu de Geofolia)."
+msgstr "Superfície total treballada en m² (de les zones de cultiu de Geofolia)."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_harvest_usage__uom_name
@@ -3033,7 +2991,7 @@ msgstr "Símbol d'unitat de Geofolia (L, Kg…)."
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Unknown"
-msgstr ""
+msgstr "Desconegut"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_fsm_order_source_usage__uom_name
@@ -3057,37 +3015,37 @@ msgstr "Actualitzat"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Updated analytic line."
-msgstr ""
+msgstr "S'ha actualitzat la línia analítica."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Updated equipment."
-msgstr ""
+msgstr "S'ha actualitzat l'equipament."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Updated field service person."
-msgstr ""
+msgstr "S'ha actualitzat la persona del servei de camp."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Updated partner."
-msgstr ""
+msgstr "S'ha actualitzat el contacte."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Updated product."
-msgstr ""
+msgstr "S'ha actualitzat el producte."
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Updated use unit."
-msgstr ""
+msgstr "S'ha actualitzat la unitat d'ús."
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_fsm_order_equipment_usage__hours
@@ -3108,13 +3066,13 @@ msgstr "NIF/CIF"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Weather"
-msgstr ""
+msgstr "Temps"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Wind"
-msgstr ""
+msgstr "Vent"
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.geofolia_import_line_view_search
@@ -3125,8 +3083,7 @@ msgstr "Amb missatge d'error"
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_import_activity_employee_line__fsm_order_id
 #: model:ir.model.fields,help:ter_analytic_geofolia.field_geofolia_import_activity_line__fsm_order_id
 msgid "With fieldservice_timesheet, employee times link to this order."
-msgstr ""
-"Amb fieldservice_timesheet, els temps d'empleat es vinculen a aquest part."
+msgstr "Amb fieldservice_timesheet, els temps d'empleat es vinculen a aquest part."
 
 #. module: ter_analytic_geofolia
 #: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.fsm_order_person_usage_view_search
@@ -3148,8 +3105,7 @@ msgstr "Detall dels parts"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
-#: code:addons/ter_analytic_geofolia/models/ter_use_unit.py:0
-#: model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.ter_use_unit_view_form
+#: code:addons/ter_analytic_geofolia/models/ter_use_unit.py:0 model_terms:ir.ui.view,arch_db:ter_analytic_geofolia.ter_use_unit_view_form
 msgid "Work Orders"
 msgstr "Parts"
 
@@ -3184,13 +3140,13 @@ msgstr "Nre. d'unitats de cultiu"
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields,field_description:ter_analytic_geofolia.field_ter_use_unit__worked_unit_ids
 msgid "Worked in work orders"
-msgstr ""
+msgstr "S'ha treballat en les ordres de treball"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "Worked surface"
-msgstr ""
+msgstr "Superfície treballada"
 
 #. module: ter_analytic_geofolia
 #: model:ir.model.fields.selection,name:ter_analytic_geofolia.selection__fsm_order_source_usage__kind__person
@@ -3214,16 +3170,16 @@ msgstr "Treballadors"
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "default product from Settings"
-msgstr ""
+msgstr "Producte per defecte des de la configuració"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "matched by internal reference"
-msgstr ""
+msgstr "coincidència per referència interna"
 
 #. module: ter_analytic_geofolia
 #. odoo-python
 #: code:addons/ter_analytic_geofolia/models/geofolia_import_job.py:0
 msgid "matched by product name"
-msgstr ""
+msgstr "coincidència pel nom del producte"

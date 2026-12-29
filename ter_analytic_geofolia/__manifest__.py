@@ -42,6 +42,7 @@
         "views/geofolia_import_activity_employee_line_views.xml",
         "wizards/import_wizard_views.xml",
         "views/account_analytic_line_views.xml",
+        "views/account_analytic_plan_views.xml",
         "views/fsm_equipment_views.xml",
         "views/fsm_location_views.xml",
         "views/fsm_person_views.xml",

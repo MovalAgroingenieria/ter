@@ -47,6 +47,11 @@
                              help="Crop assigned to new territorial units imported from Geofolia when they have no crop.">
                         <field name="geofolia_default_use_type_id" options="{'no_create': True}"/>
                     </setting>
+                    <setting id="geofolia_default_analytic_plan_id"
+                             string="Default analytic plan"
+                             help="Analytic plan used for the analytic accounts created or assigned when importing territorial units from Geofolia.">
+                        <field name="geofolia_default_analytic_plan_id" options="{'no_create': True}"/>
+                    </setting>
                 </block>
             </xpath>
         </field>

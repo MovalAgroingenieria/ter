@@ -51,3 +51,9 @@ class ResCompany(models.Model):
         help="Crop assigned to new territorial units imported from Geofolia "
         "when they have no crop.",
     )
+    geofolia_default_analytic_plan_id = fields.Many2one(
+        comodel_name="account.analytic.plan",
+        string="Geofolia default crop",
+        help="Analytic plan used for the analytic accounts created or assigned "
+        "when importing territorial units from Geofolia.",
+    )

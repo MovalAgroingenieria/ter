@@ -10,6 +10,7 @@ from . import geofolia_import_base_line
 from . import fsm_order_usage_mixin
 from . import (
     account_analytic_line,
+    account_analytic_plan,
     fsm_equipment,
     fsm_location,
     fsm_order,

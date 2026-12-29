@@ -83,6 +83,9 @@ class TerUseUnit(models.Model):
     fsm_order_count = fields.Integer(
         compute="_compute_fsm_order_count",
     )
+    account_id = fields.Many2one(
+        tracking=True,
+    )
 
     _sql_constraints = [
         (
@@ -186,4 +189,107 @@ class TerUseUnit(models.Model):
                 location = unit.fsm_location_id
                 if location and location.partner_id.name != name:
                     location.partner_id.name = name
+        return True
+
+    # TODO: Methods for assing account analytic into ter.base_unit
+
+    _geofolia_analytic_required_fields = (
+        "geofolia_crop_name",
+        "geofolia_harvest_year",
+    )
+
+    def _normalize_geofolia_name(self, name):
+        """Normalize a Geofolia name while preserving significant characters."""
+        return " ".join(unicodedata.normalize("NFC", name or "").upper().split())
+
+    def _get_geofolia_analytic_account_name(self):
+        """Build the analytic account name from the Geofolia use unit data."""
+        self.ensure_one()
+        return "-".join(
+            (
+                self._normalize_geofolia_name(self.geofolia_name or self.geofolia_code),
+                self._normalize_geofolia_name(self.geofolia_crop_name),
+                str(self.geofolia_harvest_year),
+            )
+        )
+
+    def _validate_geofolia_analytic_account_data(self, analytic_plan):
+        """Validate the required data to generate the analytic account."""
+        self.ensure_one()
+        missing_fields = []
+
+        for field_name in self._geofolia_analytic_required_fields:
+            value = self[field_name]
+
+            if isinstance(value, str):
+                value = self._normalize_geofolia_name(value)
+
+            if not value:
+                missing_fields.append(
+                    self._fields[field_name].get_description(self.env)["string"]
+                )
+
+        if not (
+            self._normalize_geofolia_name(self.geofolia_name)
+            or self._normalize_geofolia_name(self.geofolia_code)
+        ):
+            missing_fields.append(self.env._("Geofolia name or code"))
+
+        if not analytic_plan:
+            missing_fields.append(self.env._("Geofolia default analytic plan"))
+
+        if missing_fields:
+            raise UserError(
+                self.env._(
+                    "Cannot generate the analytic account for the territorial "
+                    "use unit %(unit)s.\n"
+                    "Missing required data: %(fields)s.",
+                    unit=self.display_name,
+                    fields=", ".join(missing_fields),
+                )
+            )
+
+    def _get_or_create_geofolia_analytic_account(self):
+        """Retrieve or create the analytic account for the use unit."""
+        self.ensure_one()
+
+        analytic_plan = self.env.company.geofolia_default_analytic_plan_id
+        self._validate_geofolia_analytic_account_data(analytic_plan)
+
+        account_name = self._get_geofolia_analytic_account_name()
+        analytic_account_obj = self.env["account.analytic.account"]
+
+        account = analytic_account_obj.search(
+            [
+                ("name", "=", account_name),
+                ("plan_id", "=", analytic_plan.id),
+            ],
+            limit=1,
+        )
+
+        if not account:
+            account = analytic_account_obj.create(
+                {
+                    "name": account_name,
+                    "plan_id": analytic_plan.id,
+                    "ter_linkable": True,
+                }
+            )
+
+        return account
+
+    def _assign_geofolia_analytic_account(self):
+        """Assign an analytic account to the use unit if not already assigned."""
+        self.ensure_one()
+        if not self.account_id:
+            self.account_id = self._get_or_create_geofolia_analytic_account()
+
+    def action_regularize_analytic_account_units(self):
+        units = (
+            self.filtered(lambda k: not k.account_id)
+            if self
+            else self.search([("account_id", "=", False)])
+        )
+        for record in units:
+            record.account_id = record._get_or_create_geofolia_analytic_account()
         return True

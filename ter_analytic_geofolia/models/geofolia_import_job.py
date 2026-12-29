@@ -1474,6 +1474,10 @@ class GeofoliaImportJob(models.Model):  # pylint: disable=R0904
             vals["state"] = "validated"
             unit = ter_unit_obj.create(vals)
             state, message = "created", self.env._("Created use unit.")
+
+        #assign analytic_account
+        unit._assign_geofolia_analytic_account()
+
         self._assign_billing_partner(unit, line.farm_identification_code)
         line.write(
             {
